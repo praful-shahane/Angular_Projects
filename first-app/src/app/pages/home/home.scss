@@ -1,0 +1,17 @@
+
+img{
+    width: 100%;
+    object-fit: cover;
+    object-position: center;
+    height: 80vh;
+}
+.main-content{
+    position: absolute;
+    top: 40%;
+    left: 10%;
+    // transform: translate(-50%,-50%);
+}
+.courses{
+    background-color: burlywood;
+    padding: 6vh 6vh;
+}

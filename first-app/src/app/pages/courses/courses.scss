@@ -1,0 +1,26 @@
+
+.box{
+    background-color: white;
+    padding: 2vh 4vh;
+    height: 100%;
+    .course-image{
+        height: 25vh;
+        width: 100%;
+        background-color: rgb(159, 22, 22);
+        // background-size: 100%;
+        img{
+            // margin-top: 2%;
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+    }
+    p{
+        font-size: 0.1 rem;
+    }
+    button{
+    position: absolute;
+    margin-left: -5vh;
+}
+}
+

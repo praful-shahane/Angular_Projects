@@ -1,0 +1,122 @@
+<div class="card">
+     <!-- <button class="btn btn-primary" (click)="chnageisActive()">Test isAdminNew in Admin</button> -->
+    <!-- <div class="card-header">
+        Add Course
+    </div> -->
+    <div class="card-header">
+    <!-- Add Course -->
+     
+   <span appHoverColor >
+        {{'Add Course'| uppercase}}
+        </span>
+    </div>
+    <div class="card-body">
+        <form #courseForm="ngForm" (ngSubmit)="onSubmit(courseForm)">
+            <!-- To take value from user & pass to onSubmit method, we use courseForm -->
+            <div class="mb-3">
+                <label for="exampleFormControlInput1" class="form-label">Title</label>
+                <!-- <input type="text" class="form-control" placeholder="Enter Title" id="title" name="title"
+                    #title="ngModel" [(ngModel)]="model.title" required> -->
+                                    <input type="text" class="form-control" placeholder="Enter Title" id="title" name="title"
+                    #title="ngModel" [(ngModel)]="model().title" required>
+
+                <!-- <div *ngIf="title.invalid && title.touched" class="text-danger">
+                    Title is required
+                 </div>    -->
+                <!-- #title="ngModel" =>  title is an identifier-->
+                @if (title.invalid && title.touched) {
+                <div class="text-danger">
+                    Title is required
+                </div>
+                }
+            </div>
+
+            <div class="mb-3">
+                <label for="exampleFormControlTextarea1" class="form-label">Description</label>
+                <!-- <textarea class="form-control" rows="3" placeholder="Enter Description" id="description"
+                    name="description" #description="ngModel" [(ngModel)]="model.description" required></textarea> -->
+                                    <textarea class="form-control" rows="3" placeholder="Enter Description" id="description"
+                    name="description" #description="ngModel" [(ngModel)]="model().description" required></textarea>
+
+                <!-- #description="ngModel" =>  titdescriptionle is an identifier-->
+                @if (description.invalid && description.touched) {
+                <div class="text-danger">
+                    Description is required
+                </div>
+                }
+            </div>
+
+            <div>
+                <label form="image"> Choose an Image</label>
+                <input type="file" id="image" name="image"
+                        accept="image/"
+                        [multiple]="false"
+                        (change)="onFileSelected($event)"
+                        ngModel
+                     required>
+
+                <!-- @if(cover){
+                    <div class="imageDiv" align="right">
+                       <img [src]="cover" alt="">
+                    </div>
+                } -->
+                @if(cover()){
+                    <div class="imageDiv" align="right">
+                       <img [src]="cover()" alt="">
+                    </div>
+                }
+                <!-- @if (showError) {
+                <div class="text-danger">
+                    Image  is required
+                </div>
+                } -->
+                @if (showError()) {
+                <div class="text-danger">
+                    Image  is required
+                </div>
+                }
+            </div>
+
+            <div class="m-3" align="center">
+                <!-- <button type="submit" class="btn btn-primary btn-lg">Save</button> -->
+                   <button type="submit" class="btn btn-primary btn-lg"[ngClass]="{'btn-success': isSaved()}"
+                  [ngStyle]="{'color':isSaved() ? 'black':''}"
+                 >
+                    <!-- Save -->
+                    <!-- To cHange the name of text from Save to Saved when we clcik on Save Button. -->
+                     {{isSaved() ? 'Saved' : 'Save'}}
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- <div class="row mt-6 courseCard"> -->
+    <!-- <app-courses [courses]="courses" [isAdmin]="true" (delCourse)="deleteCourseFromAdmin($event)"  ></app-courses> -->
+     <!-- <app-courses [isAdmin]="true" (delCourse)="deleteCourseFromAdmin($event)"  ></app-courses>  -->
+
+     <!-- <app-courses  [isAdmin]="true"  ></app-courses>  when we use input decorator -->
+      <!-- <app-courses  [isAdmin]="true"  [(isActive)]="isActiveInAdmin" ></app-courses>     when we use isAdmin alias as isAdm in input signal  -->
+      <app-courses  [isAdmin]="true"  ></app-courses> 
+
+    <!-- $index define index of array -->
+     <!-- @for( course of courses; track $index){
+         passing value of course to courseNew in admin.html file. 
+         courseNew in admin.html file is bind with courseNew in course.ts component file  -->
+         <!-- <div class="col-lg-4 mb-4">
+         <app-courses [courseNew]="course"  [isDelete]="true" (delCourse)="deleteCourseFromAdmin($event)"></app-courses>
+         </div>
+     }
+      @empty {
+           <div align ="center" >
+            No Course added yet.
+           </div>
+      } -->
+
+      <!-- <app-courses *ngFor="let course of courses;"></app-courses> -->
+
+
+<!-- </div> -->

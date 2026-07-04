@@ -1,0 +1,49 @@
+<!-- <h1>Homepage</h1> -->
+<!-- <p>home works! In standalone</p>
+<div>
+    Code with technique
+    <p>Angular standalone Porject</p>
+</div>
+<p>Testing style</p>
+
+<a [routerLink]="['','about',val]" > Go to about</a> -->
+
+
+    <section >
+  <img src="imgs/banner.png" />
+  <div class="main-content">
+    <h1 class="mt-2">Explore Amazing content</h1>
+       <a class="btn btn-lg btn-secondary mt-2"  routerLink="/admin">Courses</a>  &nbsp;
+         <a class="btn btn-lg btn-primary mt-2"  routerLink="/admin">Templates</a>
+  </div>
+</section>
+
+<section class="courses">
+<div class="container">
+    <h1 class="text-center">All Courses</h1>
+
+    <!-- <div class="row mt-5"> -->
+    <!-- $index define index of array -->
+     <!--courseData in home.html file must be same as courseData in home.ts file  -->
+     <!-- @for( course of courseData; track $index){ -->
+        <!-- passing value of course to courseNew in admin.html file. 
+         courseNew in admin.html file is bind with courseNew in course.ts component file  -->
+         <!-- <div class="col-lg-4 mb-4">
+         <app-courses [courseNew]="course" ></app-courses>
+         </div>
+     }
+      @empty {
+           <div align ="center" >
+            No Course added yet.
+           </div>
+      }
+    </div>   -->
+
+    <!-- <app-courses [courses]="courseData"></app-courses> -->
+     <app-courses></app-courses>
+     <app-about></app-about>
+
+</div>  
+</section>
+
+

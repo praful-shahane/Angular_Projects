@@ -1,0 +1,88 @@
+.container{
+    background: linear-gradient(to right, rgb(118, 93, 93), rgb(152, 152, 121));
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-container{
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.login-cart{
+    width: 100%;
+    padding: 30px;
+    background-color: rgb(29, 111, 84);
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgb(135, 68, 68);
+    text-align: center;
+
+    h2{
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+        color: rgb(74, 9, 56);
+    }
+    p{
+        color: azure;
+         margin-bottom: 20px;
+    }
+}
+
+.input-group{
+    margin-bottom: 15px;
+    text-align: left;
+
+     label{
+    font-size: 0.9rem;
+    color: rgb(181, 212, 26);
+    }
+
+ input{
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid rgb(152, 25, 25);
+    border-radius: 5px;
+    font-size: 1rem;
+  }
+}
+
+.login-button{
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+    background-color: rgb(84, 72, 156);
+    color: rgb(8, 214, 146);
+    font-size: 1.1 rem;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-links{
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9rem;
+
+     a{
+    color: rgb(52, 187, 18);
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+ a:hover{
+    color: bisque;
+}
+}
+
+.error-message{
+    color: red;
+    font-size: 0.85rem;
+}
+
+
