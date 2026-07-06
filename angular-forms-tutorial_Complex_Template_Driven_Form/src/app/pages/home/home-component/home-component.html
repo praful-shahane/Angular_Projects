@@ -1,33 +1,3 @@
-<!-- 
-// to use ngModel., we need to import FormModule inside the component.ts file 
-<input type="text" placeholder="Enter your Name" [(ngModel)]="userName"/>
-<p>Hello,{{userName}}</p> -->
-
-
-<form #profileForm="ngForm" (ngSubmit)="onSubmitFormData(profileForm)">
-  <label for="name">Name</label>
-  <input  type="text" id="name" name="name"[(ngModel)]="userObject.userName" 
-     minlength="6"  #checkuserName="ngModel"
-   required/>
-   <!-- #userName is an variable or identifier which we use for validation -->
-
-  @if(profileForm.submitted && !checkuserName.valid) {
-    <div class="error">Name is required and must be at least 6 characters</div>
-  }
-
-   <!-- required is an directive here.   ngModel is an directive "  name is an directive-->
-  <label for="email">Email</label>
-  <input  type="text" id="email" name="email"[(ngModel)]="userObject.email" 
-        #checkuserEmail="ngModel"
-   required/>
-
-    @if(profileForm.submitted && !checkuserEmail.valid) {
-    <div class="error">Please Enter Valid Email</div>
-  }
-
- 
-   <!-- if our type is submit our form will be submitted    -->
-    <!-- if you do not want to submit the form, use another type for button -->
-  <button type="submit">Submit</button>
-
-</form>
+<!-- To use Example1 componnet insid ethe Home component -->
+<!-- <app-example1/> -->
+ <app-example2-component/>

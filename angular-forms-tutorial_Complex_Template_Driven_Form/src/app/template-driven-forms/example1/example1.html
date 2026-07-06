@@ -1,0 +1,45 @@
+<!-- 
+// to use ngModel., we need to import FormModule inside the component.ts file 
+<input type="text" placeholder="Enter your Name" [(ngModel)]="userName"/>
+<p>Hello,{{userName}}</p> -->
+
+  <h2>Simple Example1 of Template Driven </h2>
+<form #profileForm="ngForm" (ngSubmit)="onSubmitFormData(profileForm)">
+  <label for="name">Name</label>
+  <input  type="text" id="name" name="name"[(ngModel)]="userObject.userName" 
+     minlength="6"  #checkuserName="ngModel"
+   required/>
+   <!-- #userName is an variable or identifier which we use for validation -->
+
+    @if(checkuserName.pristine) {
+    <div class="error">This field is pristine[Untouched].</div>
+  }
+
+     @if(checkuserName.dirty) {
+    <div class="error">This field is dirty[modified data].</div>
+  }
+
+  @if(profileForm.submitted && !checkuserName.valid) {
+    <div class="error">Name is required and must be at least 6 characters</div>
+  }
+<!-- 
+    @if(profileForm.submitted && !profileForm.form.controls['name'].valid) {
+    <div class="error">Name is required and must be at least 6 characters</div>
+  } -->
+
+   <!-- required is an directive here.   ngModel is an directive "  name is an directive-->
+  <label for="email">Email</label>
+  <input  type="text" id="email" name="email"[(ngModel)]="userObject.email" 
+        #checkuserEmail="ngModel"
+   required/>
+
+    @if(profileForm.submitted && !checkuserEmail.valid) {
+    <div class="error">Please Enter Valid Email</div>
+  }
+
+ 
+   <!-- if our type is submit our form will be submitted    -->
+    <!-- if you do not want to submit the form, use another type for button -->
+  <button type="submit">Submit</button>
+
+</form>

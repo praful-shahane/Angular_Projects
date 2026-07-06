@@ -1,0 +1,12 @@
+.error{
+    font-size: 0.8rem;
+    color: red;
+}
+
+input.ng-pristine{
+    background-color: yellow; //yellow for untouched fields
+}
+
+input.ng-dirty{
+    background-color: rgb(86, 209, 20); //blue for modified fields
+}
