@@ -1,0 +1,40 @@
+// .form-input,fieldset{
+//     margin: 2vh;
+// }
+
+// .error{
+//     font-size: 0.8rem;
+//     color: red;
+// }
+
+// button[type="submit"]{
+//     margin-inline-end: 1.5vh;
+// }
+
+// // in input field is valid or  select tag is valid the turn green
+// input.ng-valid, select.ng-valid{
+//     border: 2px solid rgb(8, 219, 8);
+// }
+
+// // in input field is invalid or  select tag is invalid the turn red
+// input.ng-invalid, select.ng-invalid{
+//     border: 2px solid red;
+// }
+
+// input.ng-pristine{
+//     border: 1px solid grey;
+// }
+
+// .phone-no{
+//     margin: 1vh;
+// }
+
+
+.scrollable-card{
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.bg-light{
+    background-color: rgb(225, 20, 88);
+}

@@ -23,6 +23,7 @@ export class Example2Component {
   OnSubmitUserForm(form:NgForm){
     if(form.invalid){
       alert("Invalid Form");
+      form.control.markAllAsTouched();
       return;
     }
       console.log("Form Submitted: ",form.value);

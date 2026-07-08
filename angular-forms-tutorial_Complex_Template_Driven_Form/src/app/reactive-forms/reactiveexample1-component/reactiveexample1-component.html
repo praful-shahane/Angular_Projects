@@ -1,0 +1,179 @@
+<form [formGroup]="registerForm" (ngSubmit)="OnSubmitUserForm()" >
+    <h2>User Registration Using Reactive Form Example 1</h2>
+
+    <!-- name field -->
+     <div class="form-input">
+        <label for="name">Name: </label>
+        <input type="text" id="name" formControlName="userName"  />
+
+<!-- Way=>1 of writing -->
+        <!-- //touched but not enter value into input -->
+         <!-- @if(registerForm.get("userName")?.invalid && registerForm.get("userName")?.touched){
+           <div>
+            <small class="error">
+
+                 @if (registerForm.get("userName")?.errors?.['minlength']) {
+                    Minimum 3 characters are required.
+                }@else if (registerForm.get("userName")?.errors?.['maxlength']) {
+                    maximum 50 characters are allowed.
+                }
+                @else {
+                    Name is Required.
+                }
+
+            </small>
+           </div>
+         } -->
+      <!--From  Angular 18, We can write using way 2 as well.
+       Way=>2 -->
+        @let name= registerForm.get("userName");
+
+         @if(name?.invalid && name?.touched){
+           <div>
+            <small class="error">
+
+                 @if (name?.errors?.['minlength']) {
+                    Minimum 3 characters are required.
+                }@else if (name?.errors?.['maxlength']) {
+                    maximum 50 characters are allowed.
+                }
+                @else {
+                    Name is Required.
+                }
+
+            </small>
+           </div>
+         }
+
+     </div>
+
+         <!-- email field -->
+     <div class="form-input">
+        <label for="email">Enail: </label>
+        <input type="email" id="email" formControlName="userEmail"/>
+    
+   @let checkEmail= registerForm.get("userEmail");
+ <!-- //touched but not enter value into input -->
+         @if(checkEmail?.invalid && checkEmail?.touched){
+           <div>
+            <small class="error">
+
+                 @if (checkEmail?.errors!['email']) {
+                   Enter Valid Email address. 
+                } @else if (checkEmail?.errors!['pattern']) {
+                    Enter proper email address.
+                }
+                @else {
+                    Email is required.
+                }
+
+            </small>
+           </div>
+         }
+     </div>
+
+             <!-- password field -->
+     <div class="form-input">
+        <label for="password">Password: </label>
+        <input type="password" id="password" formControlName="userPassword" />
+
+           @let checkPassword= registerForm.get("userPassword");
+         
+ <!-- //touched but not enter value into input -->
+         @if(checkPassword?.invalid && checkPassword?.touched){
+           <div>
+            <small class="error">
+
+                 @if (checkPassword?.errors?.['minlength']) {
+                   Minimum 8 characters required.
+                }
+                @else {
+                    Password is required.
+                }
+
+            </small>
+           </div>
+         }
+     </div>
+
+                  <!-- Age field -->
+     <div class="form-input">
+        <label for="age">Age: </label>
+        <input type="number" id="age" formControlName="userAge"  />
+
+       @let checkAge= registerForm.get("userAge");
+
+ <!-- //touched but not enter value into input -->
+         @if(checkAge?.invalid && checkAge?.touched){
+           <div>
+            <small class="error">
+
+                 @if (checkAge?.errors?.['min']) {
+                   Minimum Age is 18.
+                } @else if (checkAge?.errors!['max']) {
+                    Maximum age is 65
+                }
+                @else {
+                    Age is required.
+                }
+
+            </small>
+           </div>
+         }
+     </div>
+
+                       <!-- Gender field -->
+     <div class="form-input">
+        <label for="gender">Gender: </label>
+        <select  id="age" formControlName="userGender"> 
+         <option value="" disabled>Select Gender</option>
+        <option value="male">Male</option>
+        <option value="female">FeMale</option>
+       <option value="others">Other</option>
+          </select>
+
+        @let checkGender= registerForm.get("userGender");
+
+        <!-- //touched but not enter value into input -->
+         @if(checkGender?.invalid && checkGender?.touched){ 
+           <div>
+            <small class="error">
+                    Gender is required.
+            </small>
+           </div>
+         }
+     </div>
+
+     <!-- terms condition -->
+      <div class="form-input">
+        <input type="checkbox" id="terms" formControlName="terms"/>
+        <label for="terms">I agree to terms & conditions.</label>
+
+         @let checkTerms= registerForm.get("terms");
+        @if(checkTerms?.invalid && checkTerms?.touched){
+            <div>
+                <small class="error">
+                    You Must accept the terms & conditions.
+                </small>
+            </div>
+        }
+      </div>
+
+      <!-- buttons -->
+       <div>
+        <!-- if registerForm is invalid, then button is disabled. -->
+        <!-- <button type="submit" [disabled]="registerForm.invalid">Register</button> -->
+
+        <!-- if registerForm submit button visible, even if data is invalid or valid -->
+  <button type="submit" >Register</button>
+        <button type="button" (click)="onResetFormData()">Reset</button>
+       </div>
+
+       <!-- debugginh -->
+        <pre>{{registerForm.value | json}}</pre>
+
+</form>
+
+<!-- 
+novalidate means it disable default validation of HTML.
+-->
